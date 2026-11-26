@@ -1,0 +1,16 @@
+# Template: deploy.sh replaces __USER__, __APP_DIR__ and __CONFIG_DIR__ and installs it to /etc/systemd/system/.
+[Unit]
+Description=YAFB: buy the Minimum Order of one random coin on Kraken
+Wants=network-online.target time-sync.target
+After=network-online.target time-sync.target
+
+[Service]
+Type=oneshot
+User=__USER__
+Environment=YAFB_CONFIG_DIR=__CONFIG_DIR__
+Environment=PYTHONUNBUFFERED=1
+ExecStart=__APP_DIR__/bin/yafb
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only

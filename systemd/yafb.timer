@@ -1,0 +1,11 @@
+# Template: deploy.sh replaces __RUN_AT__ and installs it to /etc/systemd/system/.
+[Unit]
+Description=Run YAFB once a day
+
+[Timer]
+OnCalendar=*-*-* __RUN_AT__:00
+# If the Pi was off at that time, run once as soon as it is back.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

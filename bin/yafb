@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Runs YAFB straight from the checkout; nothing needs to be installed.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PYTHONPATH="$here/src${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m yafb "$@"

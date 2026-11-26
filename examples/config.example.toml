@@ -1,0 +1,11 @@
+# YAFB configuration. Lives in ~/.config/yafb/config.toml; deploy.sh never overwrites it.
+
+# Coins to choose from, by common symbol. Each Run buys the Minimum Order of one Affordable Coin at random.
+watchlist = ["BTC", "ETH", "DOGE"]
+
+# Your Telegram chat id (message @userinfobot on Telegram to find it).
+telegram_chat_id = 123456789
+
+# false: Practice Runs. Kraken validates the order but nothing is bought.
+# true:  Live Runs. Real money is spent every day.
+live = false
