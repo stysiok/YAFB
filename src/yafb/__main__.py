@@ -15,6 +15,7 @@ from pathlib import Path
 
 from yafb.config import TELEGRAM_TOKEN, ConfigError, load_config, read_secrets
 from yafb.kraken import KrakenExchange
+from yafb.net import prefer_ipv4
 from yafb.run import Outcome, run
 from yafb.telegram import TelegramNotifier
 
@@ -29,6 +30,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="validate the order without buying, even if config.toml says live = true")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s", stream=sys.stdout)
+    prefer_ipv4()
 
     try:
         config = load_config(CONFIG_DIR / "config.toml", read_secrets(CONFIG_DIR / "secrets.env", os.environ))
